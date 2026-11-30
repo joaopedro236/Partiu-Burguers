@@ -6,6 +6,7 @@ import os
 from dotenv import load_dotenv
 from API.Routers.getOrder import router as getOrder
 from API.Routers.getCard import router as getCard
+from API.Routers.root import router as root
 from API.Databases.Databases.Orders import createDatabaseOrders 
 app = FastAPI()
 
@@ -50,6 +51,7 @@ app.add_middleware(
 )
 app.include_router(getOrder)
 app.include_router(getCard)
+app.include_router(root)
 @app.on_event("startup")
 def startup():
     createDatabaseOrders()
