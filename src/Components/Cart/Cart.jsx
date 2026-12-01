@@ -12,7 +12,6 @@ function parsePrice(price) {
 
     if (!normalizedPrice) return 0
 
-    // Accept both API numbers (e.g. "12.50") and Brazilian values (e.g. "1.234,50").
     const hasComma = normalizedPrice.includes(',')
     const normalizedNumber = hasComma
         ? normalizedPrice.replace(/\./g, '').replace(',', '.')
@@ -27,7 +26,7 @@ export default function Cart({ orderCart, setOrderCart, cartRequest }) {
     const removeFromCart = (id) => {
         const cart = JSON.parse(localStorage.getItem('cart') || '[]')
         localStorage.setItem('cart', JSON.stringify(cart.filter(item => item !== id)))
-        setOrderCart(orderCart.filter(order => order.id !== id))
+        setOrderCart(prev => prev.filter(order => order.id !== id))
     }
     const total = orderCart.reduce((acc, order) => acc + parsePrice(order.price), 0)
     const sendWhatsApp = () => {
