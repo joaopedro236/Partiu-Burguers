@@ -1,5 +1,27 @@
 import './cart.css'
 import { useState } from 'react'
+
+function parsePrice(price) {
+    if (typeof price === 'number') {
+        return Number.isFinite(price) ? price : 0
+    }
+
+    const normalizedPrice = String(price ?? '')
+        .replace(/R\$/gi, '')
+        .replace(/\s/g, '')
+
+    if (!normalizedPrice) return 0
+
+    // Accept both API numbers (e.g. "12.50") and Brazilian values (e.g. "1.234,50").
+    const hasComma = normalizedPrice.includes(',')
+    const normalizedNumber = hasComma
+        ? normalizedPrice.replace(/\./g, '').replace(',', '.')
+        : normalizedPrice
+    const parsedPrice = Number(normalizedNumber)
+
+    return Number.isFinite(parsedPrice) ? parsedPrice : 0
+}
+
 export default function Cart({ orderCart, setOrderCart, cartRequest }) {
     const [cartActive, setCartActive] = useState(false)
     const removeFromCart = (id) => {
@@ -7,12 +29,12 @@ export default function Cart({ orderCart, setOrderCart, cartRequest }) {
         localStorage.setItem('cart', JSON.stringify(cart.filter(item => item !== id)))
         setOrderCart(orderCart.filter(order => order.id !== id))
     }
-    const total = orderCart.reduce((acc, order) => acc + Number(order.price), 0)
+    const total = orderCart.reduce((acc, order) => acc + parsePrice(order.price), 0)
     const sendWhatsApp = () => {
         const phone = '5511976391353'
 
         const products = orderCart.map(order =>
-            `• ${order.name} - R$ ${Number(order.price).toFixed(2)}`
+            `• ${order.name} - R$ ${parsePrice(order.price).toFixed(2)}`
         ).join('\n')
 
         const message = `Olá! Gostaria de fazer um pedido.
@@ -59,7 +81,7 @@ Aguardo confirmação!`
 
                             <div className="cart-info">
                                 <h2>{order.name}</h2>
-                                <p>R$ {order.price}</p>
+                                <p>R$ {parsePrice(order.price).toFixed(2)}</p>
                             </div>
                             <button onClick={() => {
                                 removeFromCart(order.id)
