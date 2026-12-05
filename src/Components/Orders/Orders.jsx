@@ -58,7 +58,7 @@ export default function Orders({ orders, setOrderCart, cartRequest }) {
                             .sort(compareByDisplayOrder)
                             .map(order => (
                                 <div className="order" key={order.id}>
-                                    <img src='"https://imgbb.com/imagem-inexistente-teste.jpg' alt={order.name} onError={event => handleImageFallback(event, order.id)} />
+                                    <img src={order.image_url} alt={order.name} onError={event => handleImageFallback(event, order.id)} />
 
                                     <div className="order-info">
                                         <h1>{order.name}</h1>
