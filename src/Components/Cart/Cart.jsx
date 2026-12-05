@@ -1,5 +1,6 @@
 import './cart.css'
 import { useState } from 'react'
+import { handleImageFallback } from '../../utils/imageFallback.js'
 
 function parsePrice(price) {
     if (typeof price === 'number') {
@@ -76,7 +77,7 @@ Aguardo confirmação!`
                 <div className="cart-items">
                     {orderCart.map(order => (
                         <div className="cart-item" key={order.id}>
-                            <img src={order.image_url} alt={order.name} />
+                            <img src={order.image_url} alt={order.name} onError={event => handleImageFallback(event, order.id)} />
 
                             <div className="cart-info">
                                 <h2>{order.name}</h2>
@@ -96,3 +97,4 @@ Aguardo confirmação!`
         </>
     )
 }
+
