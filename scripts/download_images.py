@@ -1,9 +1,3 @@
-#!/usr/bin/env python3
-"""Download menu photos into public/fotos and write the product-to-file manifest.
-
-Run from the repository root after setting VITE_API_URL, for example:
-    python scripts/download_images.py
-"""
 
 import json
 import os

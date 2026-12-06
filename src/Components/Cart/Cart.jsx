@@ -1,6 +1,7 @@
 import './cart.css'
 import { useState } from 'react'
 import { handleImageFallback } from '../../utils/imageFallback.js'
+import { getCartItems, saveCartItems } from '../../utils/cartStorage.js'
 
 function parsePrice(price) {
     if (typeof price === 'number') {
@@ -25,16 +26,17 @@ function parsePrice(price) {
 export default function Cart({ orderCart, setOrderCart, cartRequest }) {
     const [cartActive, setCartActive] = useState(false)
     const removeFromCart = (id) => {
-        const cart = JSON.parse(localStorage.getItem('cart') || '[]')
-        localStorage.setItem('cart', JSON.stringify(cart.filter(item => item !== id)))
+        const cart = getCartItems().filter(item => item.id !== id)
+        saveCartItems(cart)
         setOrderCart(prev => prev.filter(order => order.id !== id))
     }
-    const total = orderCart.reduce((acc, order) => acc + parsePrice(order.price), 0)
+    const total = orderCart.reduce((acc, order) =>
+        acc + parsePrice(order.price) * order.quantity, 0)
     const sendWhatsApp = () => {
         const phone = '5511976391353'
 
         const products = orderCart.map(order =>
-            `• ${order.name} - R$ ${parsePrice(order.price).toFixed(2)}`
+            `• ${order.quantity}x ${order.name} - R$ ${(parsePrice(order.price) * order.quantity).toFixed(2)}`
         ).join('\n')
 
         const message = `Olá! Gostaria de fazer um pedido.
@@ -80,7 +82,7 @@ Aguardo confirmação!`
                             <img src={order.image_url} alt={order.name} onError={event => handleImageFallback(event, order.id)} />
 
                             <div className="cart-info">
-                                <h2>{order.name}</h2>
+                                <h2>{order.quantity} {order.name}</h2>
                                 <p>R$ {parsePrice(order.price).toFixed(2)}</p>
                             </div>
                             <button onClick={() => {

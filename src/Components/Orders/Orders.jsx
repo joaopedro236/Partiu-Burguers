@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './Orders.css'
 import { handleImageFallback } from '../../utils/imageFallback.js'
+import { getCartItems, saveCartItems } from '../../utils/cartStorage.js'
 
 function compareByDisplayOrder(first, second) {
     const firstOrder = Number(first.display_order)
@@ -26,20 +27,19 @@ export default function Orders({ orders, setOrderCart, cartRequest }) {
         'Porção',
         'Bebida'
     ]
-    const [quantityOrder, setQuantityOrder] = useState(1)
+    const [quantityOrders, setQuantityOrders] = useState({})
     const types = categoryOrder.filter(type =>
         orders.some(order => order.type === type)
     )
-    const [cartIds, setCartIds] = useState(() => {
-        return JSON.parse(localStorage.getItem('cart') || '[]')
-    })
+    const [cartItems, setCartItems] = useState(getCartItems)
     const addToCart = (id) => {
-        if (cartIds.includes(id)) return
+        if (cartItems.some(item => item.id === id)) return
 
-        const cart = [...cartIds, id, ...Array(quantityOrder - 1).fill(id)]
+        const quantityOrder = quantityOrders[id] ?? 1
+        const cart = [...cartItems, { id, quantity: quantityOrder }]
 
-        localStorage.setItem('cart', JSON.stringify(cart))
-        setCartIds(cart)
+        saveCartItems(cart)
+        setCartItems(cart)
 
         cartRequest({ setOrderCart })
     }
@@ -66,23 +66,28 @@ export default function Orders({ orders, setOrderCart, cartRequest }) {
                                         <p>R${order.price}</p>
                                         <div className="order-button">
                                             <button
-                                                disabled={cartIds.includes(order.id)}
+                                                disabled={cartItems.some(item => item.id === order.id)}
                                                 onClick={() => addToCart(order.id)}
                                             >
-                                                {cartIds.includes(order.id)
+                                                {cartItems.some(item => item.id === order.id)
                                                     ? 'Adicionado ✓'
                                                     : 'Adicionar ao carrinho'}
                                             </button>
                                             <input 
                                                 type="number" 
-                                                name="quantityOrder" 
-                                                id="quantityOrder" 
+                                                name={`quantityOrder-${order.id}`} 
+                                                id={`quantityOrder-${order.id}`} 
                                                 className="quantityOrder" 
-                                                min="1" 
                                                 defaultValue="1" 
                                                 placeholder='Quantidade'
-                                                value={quantityOrder}
-                                                onChange={(e) => setQuantityOrder(parseInt(e.target.value) || 1)}
+                                                value={quantityOrders[order.id] ?? 1}
+                                                onChange={(e) => setQuantityOrders(prev => {
+                                                    const quantity = parseInt(e.target.value, 10) || 1
+                                                    return {
+                                                        ...prev,
+                                                        [order.id]: Math.max(1, quantity)
+                                                    }
+                                                })}
                                             />
                                         </div>
                                     </div>
