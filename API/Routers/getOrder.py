@@ -24,17 +24,21 @@ def get_trips():
                     (
                         SELECT json_agg(
                             json_build_object(
-                                'id', s.id,
-                                'name', s.name,
-                                'description', s.description,
-                                'image_url', s.image_url
+                                'id', snack.id,
+                                'name', snack.name,
+                                'description', snack.description,
+                                'image_url', snack.image_url
                             )
                             ORDER BY snack_order.position
                         )
-                        FROM unnest(o.snacks) WITH ORDINALITY
-                            AS snack_order(snack_id, position)
-                        INNER JOIN Snacks s
-                            ON s.id = snack_order.snack_id::INTEGER
+                        FROM unnest(
+                            string_to_array(
+                                TRIM(BOTH '[]' FROM o.snacks::TEXT),
+                                ','
+                            )
+                        ) WITH ORDINALITY AS snack_order(snack_id, position)
+                        INNER JOIN Orders snack
+                            ON snack.id = TRIM(snack_order.snack_id)::INTEGER
                     ),
                     '[]'::json
                 ) AS snacks
