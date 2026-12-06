@@ -26,7 +26,7 @@ export default function Orders({ orders, setOrderCart, cartRequest }) {
         'Porção',
         'Bebida'
     ]
-
+    const [quantityOrder, setQuantityOrder] = useState(1)
     const types = categoryOrder.filter(type =>
         orders.some(order => order.type === type)
     )
@@ -36,7 +36,7 @@ export default function Orders({ orders, setOrderCart, cartRequest }) {
     const addToCart = (id) => {
         if (cartIds.includes(id)) return
 
-        const cart = [...cartIds, id]
+        const cart = [...cartIds, id, ...Array(quantityOrder - 1).fill(id)]
 
         localStorage.setItem('cart', JSON.stringify(cart))
         setCartIds(cart)
@@ -64,15 +64,27 @@ export default function Orders({ orders, setOrderCart, cartRequest }) {
                                         <h1>{order.name}</h1>
                                         <p>{order.description}</p>
                                         <p>R${order.price}</p>
-
-                                        <button
-                                            disabled={cartIds.includes(order.id)}
-                                            onClick={() => addToCart(order.id)}
-                                        >
-                                            {cartIds.includes(order.id)
-                                                ? 'Adicionado ✓'
-                                                : 'Adicionar ao carrinho'}
-                                        </button>
+                                        <div className="order-button">
+                                            <button
+                                                disabled={cartIds.includes(order.id)}
+                                                onClick={() => addToCart(order.id)}
+                                            >
+                                                {cartIds.includes(order.id)
+                                                    ? 'Adicionado ✓'
+                                                    : 'Adicionar ao carrinho'}
+                                            </button>
+                                            <input 
+                                                type="number" 
+                                                name="quantityOrder" 
+                                                id="quantityOrder" 
+                                                className="quantityOrder" 
+                                                min="1" 
+                                                defaultValue="1" 
+                                                placeholder='Quantidade'
+                                                value={quantityOrder}
+                                                onChange={(e) => setQuantityOrder(parseInt(e.target.value) || 1)}
+                                            />
+                                        </div>
                                     </div>
                                 </div>
                             ))}

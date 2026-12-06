@@ -12,12 +12,26 @@
     gap: 40px;
     margin-top: 20px;
 }
-
+.order-button {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
 .title {
     font-size: 33px;
     color: #f8fafc;
 }
-
+.quantityOrder {
+    width: 100px;
+    padding: 8px;
+    border-radius: 9px;
+    border: 1px solid #38221b;
+    background: #17100e;
+    color: #f8fafc;
+    font-size: 12px;
+    text-align: center;
+}
 .order-category {
     width: 100%;
     display: flex;
