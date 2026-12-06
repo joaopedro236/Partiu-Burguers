@@ -28,17 +28,38 @@ export default function Orders({ orders, setOrderCart, cartRequest }) {
         'Bebida'
     ]
     const [quantityOrders, setQuantityOrders] = useState({})
+    const [selectedSnacksByOrder, setSelectedSnacksByOrder] = useState({})
+    const [snackOrderId, setSnackOrderId] = useState(null)
     const types = categoryOrder.filter(type =>
         orders.some(order => order.type === type)
     )
     const [cartItems, setCartItems] = useState(getCartItems)
+    const getSelectedSnacks = order => selectedSnacksByOrder[order.id] ?? []
+    const getRequiredSnackCount = order => {
+        const quantity = Number(order.quantity_of_snacks)
+        return Number.isInteger(quantity) && quantity > 0 ? quantity : 1
+    }
+    const hasRequiredSnacks = order =>
+        !Array.isArray(order.snacks) ||
+        order.snacks.length === 0 ||
+        getSelectedSnacks(order).length === getRequiredSnackCount(order) &&
+            getSelectedSnacks(order).every(Boolean)
+
     const addToCart = (id) => {
         if (cartItems.some(item => item.id === id)) return
 
         const quantityOrder = quantityOrders[id] ?? 1
         if (quantityOrder === 0) return
 
-        const cart = [...cartItems, { id, quantity: quantityOrder }]
+        const order = orders.find(item => item.id === id)
+        const cartItem = {
+            id,
+            quantity: quantityOrder,
+            ...(Array.isArray(order?.snacks) && order.snacks.length > 0
+                ? { selectedSnackIds: getSelectedSnacks(order).map(Number) }
+                : {})
+        }
+        const cart = [...cartItems, cartItem]
 
         saveCartItems(cart)
         setCartItems(cart)
@@ -46,7 +67,10 @@ export default function Orders({ orders, setOrderCart, cartRequest }) {
         cartRequest({ setOrderCart })
     }
 
+    const snackOrder = orders.find(order => order.id === snackOrderId)
+
     return (
+        <>
         <section className="orders">
             <h1 className="title">Cardapio</h1>
 
@@ -72,11 +96,19 @@ export default function Orders({ orders, setOrderCart, cartRequest }) {
                                                     cartItems.some(item => item.id === order.id) ||
                                                     (quantityOrders[order.id] ?? 1) === 0
                                                 }
-                                                onClick={() => addToCart(order.id)}
+                                                onClick={() => {
+                                                    if (Array.isArray(order.snacks) && order.snacks.length > 0) {
+                                                        setSnackOrderId(order.id)
+                                                        return
+                                                    }
+                                                    addToCart(order.id)
+                                                }}
                                             >
                                                 {cartItems.some(item => item.id === order.id)
                                                     ? 'Adicionado ✓'
-                                                    : 'Adicionar ao carrinho'}
+                                                    : Array.isArray(order.snacks) && order.snacks.length > 0
+                                                        ? 'Escolher lanche'
+                                                        : 'Adicionar ao carrinho'}
                                             </button>
                                             <input 
                                                 type="number" 
@@ -104,6 +136,68 @@ export default function Orders({ orders, setOrderCart, cartRequest }) {
                 </div>
             ))}
         </section>
+        {snackOrder && (
+            <div
+                className="combo-snack-backdrop"
+                onClick={event => {
+                    if (event.target === event.currentTarget) setSnackOrderId(null)
+                }}
+            >
+                <div
+                    className="combo-snack-card"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="combo-snack-title"
+                >
+                    <h2 id="combo-snack-title">Escolha os lanches do combo</h2>
+                    <p>{snackOrder.name}</p>
+                    {Array.from(
+                        { length: getRequiredSnackCount(snackOrder) },
+                        (_, index) => (
+                            <label key={index}>
+                                {getRequiredSnackCount(snackOrder) > 1
+                                    ? `Lanche ${index + 1}`
+                                    : 'Lanche'}
+                                <select
+                                    value={getSelectedSnacks(snackOrder)[index] ?? ''}
+                                    onChange={event => {
+                                        const selectedSnacks = [...getSelectedSnacks(snackOrder)]
+                                        selectedSnacks[index] = event.target.value
+                                        setSelectedSnacksByOrder(previous => ({
+                                            ...previous,
+                                            [snackOrder.id]: selectedSnacks
+                                        }))
+                                    }}
+                                >
+                                    <option value="">Selecione um lanche</option>
+                                    {snackOrder.snacks.map(snack => (
+                                        <option key={snack.id} value={snack.id}>
+                                            {snack.name}
+                                        </option>
+                                    ))}
+                                </select>
+                            </label>
+                        )
+                    )}
+                    <div className="combo-snack-actions">
+                        <button type="button" onClick={() => setSnackOrderId(null)}>
+                            Cancelar
+                        </button>
+                        <button
+                            type="button"
+                            disabled={!hasRequiredSnacks(snackOrder)}
+                            onClick={() => {
+                                addToCart(snackOrder.id)
+                                setSnackOrderId(null)
+                            }}
+                        >
+                            Adicionar ao carrinho
+                        </button>
+                    </div>
+                </div>
+            </div>
+        )}
+        </>
     )
 }
 

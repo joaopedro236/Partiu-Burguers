@@ -33,12 +33,23 @@ export default function Cart({ orderCart, setOrderCart, cartRequest }) {
     }
     const total = orderCart.reduce((acc, order) =>
         acc + parsePrice(order.price) * order.quantity, 0)
+    const getSelectedSnackNames = order => {
+        if (!Array.isArray(order.snacks) || order.snacks.length === 0) return []
+
+        return (order.selectedSnackIds ?? [])
+            .map(id => order.snacks.find(snack => Number(snack.id) === Number(id))?.name)
+            .filter(Boolean)
+    }
     const sendWhatsApp = () => {
         const phone = '5511976391353'
 
-        const products = orderCart.map(order =>
-            `• ${order.quantity}x ${order.name} - R$ ${(parsePrice(order.price) * order.quantity).toFixed(2)}`
-        ).join('\n')
+        const products = orderCart.map(order => {
+            const product = `• ${order.quantity}x ${order.name} - R$ ${(parsePrice(order.price) * order.quantity).toFixed(2)}`
+            const snackNames = getSelectedSnackNames(order)
+            return snackNames.length > 0
+                ? `${product}\n  Lanche(s) do combo: ${snackNames.join(', ')}`
+                : product
+        }).join('\n')
 
         const message = `Olá! Gostaria de fazer um pedido.
 
@@ -88,6 +99,9 @@ Aguardo confirmação!`
                             <div className="cart-info">
                                 <h2>{order.quantity} {order.name}</h2>
                                 <p>R$ {parsePrice(order.price).toFixed(2)}</p>
+                                {getSelectedSnackNames(order).length > 0 && (
+                                    <p>Lanche(s) do combo: {getSelectedSnackNames(order).join(', ')}</p>
+                                )}
                             </div>
                             <button onClick={() => {
                                 removeFromCart(order.id)

@@ -19,6 +19,7 @@ def get_trips():
                 o.image_url,
                 o.price,
                 o.type,
+                o.quantity_of_snacks,
                 o.display_order,
                 COALESCE(
                     (
@@ -75,8 +76,9 @@ def get_trips():
                     'image_url': row[3],
                     'price': row[4],
                     'type': row[5],
-                    'display_order': row[6],
-                    'snacks': row[7]
+                    'quantity_of_snacks': row[6],
+                    'display_order': row[7],
+                    'snacks': row[8]
                 }
                 for row in result
             ]

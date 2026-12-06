@@ -17,7 +17,8 @@ export default async function cartRequest({setOrderCart}) {
         }
         setOrderCart((data.orders || []).map(order => ({
             ...order,
-            quantity: cart.find(item => item.id === order.id)?.quantity ?? 1
+            quantity: cart.find(item => item.id === order.id)?.quantity ?? 1,
+            selectedSnackIds: cart.find(item => item.id === order.id)?.selectedSnackIds ?? []
         })))
     }catch(error){
         console.error(error)

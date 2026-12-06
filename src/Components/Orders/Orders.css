@@ -106,6 +106,89 @@
     color: #ffad42;
 }
 
+.combo-snack-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #000b;
+}
+
+.combo-snack-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: min(100%, 420px);
+    max-height: min(90vh, 680px);
+    overflow-y: auto;
+    padding: 12px;
+    border: 1px solid #6b3b29;
+    border-radius: 10px;
+    background: #211411;
+    box-shadow: 0 16px 50px #0009;
+}
+
+.combo-snack-card h2 {
+    color: #ffcf9c;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.combo-snack-card > p {
+    color: #e6c6b7;
+    font-size: 13px;
+}
+
+.combo-snack-card label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #e6c6b7;
+    font-size: 12px;
+}
+
+.combo-snack-card select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #543126;
+    border-radius: 7px;
+    background: #17100e;
+    color: #fff7ed;
+    font: inherit;
+}
+
+.combo-snack-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.combo-snack-actions button {
+    padding: 10px 12px;
+    border: 1px solid #8e4428;
+    border-radius: 8px;
+    background: #3a2119;
+    color: #fff7ed;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.combo-snack-actions button:last-child {
+    border-color: #e65b24;
+    background: linear-gradient(135deg, #c83d17, #ed701e);
+}
+
+.combo-snack-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 .order-info button {
     width: auto;
     min-width: 145px;

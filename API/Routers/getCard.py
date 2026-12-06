@@ -14,7 +14,37 @@ def get_cart(data: CartRequest):
         if not ids:
             return {'Status': True, 'orders': []}
         placeholders = ', '.join('%s' for _ in ids)
-        query = "SELECT id, name, price, image_url FROM Orders WHERE id IN (" + placeholders + ")"
+        query = """
+            SELECT
+                o.id,
+                o.name,
+                o.price,
+                o.image_url,
+                o.quantity_of_snacks,
+                COALESCE(
+                    (
+                        SELECT json_agg(
+                            json_build_object(
+                                'id', snack.id,
+                                'name', snack.name,
+                                'description', snack.description,
+                                'image_url', snack.image_url
+                            )
+                            ORDER BY snack_order.position
+                        )
+                        FROM unnest(
+                            string_to_array(
+                                NULLIF(TRIM(BOTH '{}' FROM o.snacks::TEXT), ''),
+                                ','
+                            )
+                        ) WITH ORDINALITY AS snack_order(snack_id, position)
+                        INNER JOIN Orders snack
+                            ON snack.id = NULLIF(TRIM(snack_order.snack_id), '')::INTEGER
+                    ),
+                    '[]'::json
+                ) AS snacks
+            FROM Orders o
+            WHERE o.id IN (""" + placeholders + ")"
         cursor.execute(query, tuple(ids))
         result = cursor.fetchall()
         return {
@@ -24,7 +54,9 @@ def get_cart(data: CartRequest):
                     'id': row[0],
                     'name': row[1],
                     'price': row[2],
-                    'image_url': row[3]
+                    'image_url': row[3],
+                    'quantity_of_snacks': row[4],
+                    'snacks': row[5]
                 }
                 for row in result
             ]

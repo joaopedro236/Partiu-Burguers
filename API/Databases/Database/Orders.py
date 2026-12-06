@@ -16,7 +16,8 @@ def createDatabaseOrders():
         type text,
         active boolean,
         display_order integer default 0,
-        snacks text[])""")
+        snacks text[],
+        quantity_of_snacks int)""")
         conn.commit()
     except Exception as e:
         if conn:

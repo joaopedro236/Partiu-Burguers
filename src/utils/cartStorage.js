@@ -16,10 +16,30 @@ export function getCartItems() {
             throw new TypeError('O carrinho salvo contém um produto ou quantidade inválida.')
         }
 
-        quantitiesById.set(id, (quantitiesById.get(id) ?? 0) + quantity)
+        let selectedSnackIds
+        if (isCartItem && item.selectedSnackIds !== undefined) {
+            if (!Array.isArray(item.selectedSnackIds)) {
+                throw new TypeError('O carrinho salvo contém uma escolha de lanche inválida.')
+            }
+
+            selectedSnackIds = item.selectedSnackIds.map(Number)
+            if (selectedSnackIds.some(snackId => !Number.isInteger(snackId) || snackId < 1)) {
+                throw new TypeError('O carrinho salvo contém uma escolha de lanche inválida.')
+            }
+        }
+
+        const existingItem = quantitiesById.get(id)
+        quantitiesById.set(id, {
+            quantity: (existingItem?.quantity ?? 0) + quantity,
+            ...(selectedSnackIds !== undefined
+                ? { selectedSnackIds }
+                : existingItem?.selectedSnackIds !== undefined
+                    ? { selectedSnackIds: existingItem.selectedSnackIds }
+                    : {})
+        })
     }
 
-    const cartItems = Array.from(quantitiesById, ([id, quantity]) => ({ id, quantity }))
+    const cartItems = Array.from(quantitiesById, ([id, item]) => ({ id, ...item }))
     localStorage.setItem('cart', JSON.stringify(cartItems))
 
     return cartItems
