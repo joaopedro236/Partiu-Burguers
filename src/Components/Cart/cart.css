@@ -5,8 +5,8 @@
     top: 0;
     width: 100%;
     max-width: 384px;
-    height: 100vh;
-    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
     padding: 24px;
     background: #1B1110;
     color: #FFF5F0;
@@ -34,10 +34,13 @@
 .cart-items {
     display: flex;
     flex-direction: column;
+    flex-shrink: 0;
     gap: 16px;
 }
 .observation {
     width: 100%;
+    min-height: 110px;
+    flex: 0 0 auto;
     padding: 12px;
     background: #291917;
     color: #FFF5F0;
