@@ -33,12 +33,18 @@ def get_trips():
                         )
                         FROM unnest(
                             string_to_array(
-                                TRIM(BOTH '[]' FROM o.snacks::TEXT),
+                                NULLIF(
+                                    TRIM(BOTH '{}' FROM o.snacks::TEXT),
+                                    ''
+                                ),
                                 ','
                             )
                         ) WITH ORDINALITY AS snack_order(snack_id, position)
                         INNER JOIN Orders snack
-                            ON snack.id = TRIM(snack_order.snack_id)::INTEGER
+                            ON snack.id = NULLIF(
+                                TRIM(snack_order.snack_id),
+                                ''
+                            )::INTEGER
                     ),
                     '[]'::json
                 ) AS snacks
