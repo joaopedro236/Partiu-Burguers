@@ -111,7 +111,9 @@ Aguardo confirmação!`
                         </div>
                     ))}
                 </div>
-                <h2 className={`${orderCart.length === 0 ? 'hidden!' : ''}`}>Total: R$ {total.toFixed(2)}</h2>
+                {orderCart.length > 0 && (
+                    <h2>Total: R$ {total.toFixed(2)}</h2>
+                )}
                 <textarea name="Observation" className="observation" id="Observation" placeholder="Observações sobre o pedido..." value={observation} onChange={(e) => setObservation(e.target.value)}></textarea>
                 <button onClick={sendWhatsApp} className={`buyCart ${orderCart.length === 0 ? 'hidden!' : ''}`}>Chamar no whatsapp</button>
             </section>
