@@ -25,6 +25,7 @@ function parsePrice(price) {
 
 export default function Cart({ orderCart, setOrderCart, cartRequest }) {
     const [cartActive, setCartActive] = useState(false)
+    const [observation, setObservation] = useState('')
     const removeFromCart = (id) => {
         const cart = getCartItems().filter(item => item.id !== id)
         saveCartItems(cart)
@@ -45,6 +46,9 @@ export default function Cart({ orderCart, setOrderCart, cartRequest }) {
 ${products}
 
 *Total: R$ ${total.toFixed(2)}*
+
+*Observações:*
+${observation || 'Nenhuma observação'}
 
 Aguardo confirmação!`
 
@@ -94,6 +98,7 @@ Aguardo confirmação!`
                     ))}
                 </div>
                 <h2 className={`${orderCart.length === 0 ? 'hidden!' : ''}`}>Total: R$ {total.toFixed(2)}</h2>
+                <textarea name="Observation" className="observation" id="Observation" placeholder="Observações sobre o pedido..." value={observation} onChange={(e) => setObservation(e.target.value)}></textarea>
                 <button onClick={sendWhatsApp} className={`buyCart ${orderCart.length === 0 ? 'hidden!' : ''}`}>Chamar no whatsapp</button>
             </section>
         </>

@@ -36,6 +36,8 @@ export default function Orders({ orders, setOrderCart, cartRequest }) {
         if (cartItems.some(item => item.id === id)) return
 
         const quantityOrder = quantityOrders[id] ?? 1
+        if (quantityOrder === 0) return
+
         const cart = [...cartItems, { id, quantity: quantityOrder }]
 
         saveCartItems(cart)
@@ -66,7 +68,10 @@ export default function Orders({ orders, setOrderCart, cartRequest }) {
                                         <p>R${order.price}</p>
                                         <div className="order-button">
                                             <button
-                                                disabled={cartItems.some(item => item.id === order.id)}
+                                                disabled={
+                                                    cartItems.some(item => item.id === order.id) ||
+                                                    (quantityOrders[order.id] ?? 1) === 0
+                                                }
                                                 onClick={() => addToCart(order.id)}
                                             >
                                                 {cartItems.some(item => item.id === order.id)
@@ -82,10 +87,12 @@ export default function Orders({ orders, setOrderCart, cartRequest }) {
                                                 placeholder='Quantidade'
                                                 value={quantityOrders[order.id] ?? 1}
                                                 onChange={(e) => setQuantityOrders(prev => {
-                                                    const quantity = parseInt(e.target.value, 10) || 1
+                                                    const quantity = parseInt(e.target.value, 10)
                                                     return {
                                                         ...prev,
-                                                        [order.id]: Math.max(1, quantity)
+                                                        [order.id]: Number.isNaN(quantity)
+                                                            ? 0
+                                                            : Math.max(0, quantity)
                                                     }
                                                 })}
                                             />

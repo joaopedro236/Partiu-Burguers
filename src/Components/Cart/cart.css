@@ -33,7 +33,17 @@
     flex-direction: column;
     gap: 16px;
 }
-
+.observation {
+    width: 100%;
+    padding: 12px;
+    background: #291917;
+    color: #FFF5F0;
+    border: 1px solid #4A2C28;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+}
 .cart > h2 {
     color: #E5A16F;
     font-size: 20px;
