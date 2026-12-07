@@ -93,8 +93,7 @@ export default function Orders({ orders, setOrderCart, cartRequest }) {
                                         <div className="order-button">
                                             <button
                                                 disabled={
-                                                    cartItems.some(item => item.id === order.id) ||
-                                                    (quantityOrders[order.id] ?? 1) === 0
+                                                    cartItems.some(item => item.id === order.id)
                                                 }
                                                 onClick={() => {
                                                     if (Array.isArray(order.snacks) && order.snacks.length > 0) {
@@ -110,24 +109,21 @@ export default function Orders({ orders, setOrderCart, cartRequest }) {
                                                         ? 'Escolher lanche'
                                                         : 'Adicionar ao carrinho'}
                                             </button>
-                                            <input 
-                                                type="number" 
-                                                name={`quantityOrder-${order.id}`} 
-                                                id={`quantityOrder-${order.id}`} 
-                                                className="quantityOrder" 
-                                                defaultValue="1" 
-                                                placeholder='Quantidade'
-                                                value={quantityOrders[order.id] ?? 1}
-                                                onChange={(e) => setQuantityOrders(prev => {
-                                                    const quantity = parseInt(e.target.value, 10)
-                                                    return {
-                                                        ...prev,
-                                                        [order.id]: Number.isNaN(quantity)
-                                                            ? 0
-                                                            : Math.max(0, quantity)
-                                                    }
-                                                })}
-                                            />
+                                            <div className="quantityOrder">
+                                                <span>Qtd. {quantityOrders[order.id] ?? 1}</span>
+                                                <button
+                                                    type="button"
+                                                    className="quantityOrder-add"
+                                                    aria-label={`Adicionar mais uma unidade de ${order.name}`}
+                                                    disabled={cartItems.some(item => item.id === order.id)}
+                                                    onClick={() => setQuantityOrders(previous => ({
+                                                        ...previous,
+                                                        [order.id]: (previous[order.id] ?? 1) + 1
+                                                    }))}
+                                                >
+                                                    +
+                                                </button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>

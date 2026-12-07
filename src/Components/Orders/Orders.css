@@ -23,14 +23,29 @@
     color: #f8fafc;
 }
 .quantityOrder {
-    width: 65px;
-    padding: 8px;
-    border-radius: 9px;
-    border: 1px solid #38221b;
-    background: #17100e;
+    display: flex;
+    align-items: center;
+    gap: 6px;
     color: #f8fafc;
     font-size: 12px;
-    text-align: center;
+    white-space: nowrap;
+}
+.order-info .quantityOrder-add {
+    min-width: 26px;
+    width: 26px;
+    padding: 4px;
+    border: 1px solid #e65b24;
+    border-radius: 7px;
+    background: #3a2119;
+    color: #fff7ed;
+    font-size: 16px;
+    line-height: 1;
+}
+.order-info .quantityOrder-add:disabled {
+    background: #183c26;
+    border-color: #28623a;
+    color: #86efac;
+    cursor: default;
 }
 .order-category {
     width: 100%;
