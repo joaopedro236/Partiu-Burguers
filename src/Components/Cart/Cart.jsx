@@ -23,12 +23,13 @@ function parsePrice(price) {
     return Number.isFinite(parsedPrice) ? parsedPrice : 0
 }
 
-export default function Cart({ orderCart, setOrderCart, cartRequest }) {
+export default function Cart({ orderCart, setCartItems, setOrderCart, cartRequest }) {
     const [cartActive, setCartActive] = useState(false)
     const [observation, setObservation] = useState('')
     const removeFromCart = (id) => {
         const cart = getCartItems().filter(item => item.id !== id)
         saveCartItems(cart)
+        setCartItems(cart)
         setOrderCart(prev => prev.filter(order => order.id !== id))
     }
     const total = orderCart.reduce((acc, order) =>
@@ -69,6 +70,7 @@ Aguardo confirmação!`
 
         window.open(url, '_blank')
         localStorage.setItem('cart', JSON.stringify([]))
+        setCartItems([])
         setOrderCart([])
     }
     return (

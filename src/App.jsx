@@ -6,10 +6,12 @@ import Cart from "./Components/Cart/Cart.jsx"
 import Orders from "./Components/Orders/Orders.jsx"
 import cartRequest from "./Requisitions/cartRequest.jsx"
 import getOrder from "./Requisitions/getOrder.jsx"
+import { getCartItems } from "./utils/cartStorage.js"
 
 function App() {
   const [orders, setOrders] = useState([])
   const [orderCart, setOrderCart] = useState([])
+  const [cartItems, setCartItems] = useState(getCartItems)
 
   useEffect(() => {
     getOrder(setOrders)
@@ -20,11 +22,14 @@ function App() {
     <>
       <Orders
         orders={orders}
+        cartItems={cartItems}
+        setCartItems={setCartItems}
         setOrderCart={setOrderCart}
         cartRequest={cartRequest}
       />
       <Cart
         orderCart={orderCart}
+        setCartItems={setCartItems}
         setOrderCart={setOrderCart}
         cartRequest={cartRequest}
       />
