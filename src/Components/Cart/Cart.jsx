@@ -78,7 +78,7 @@ Aguardo confirmação!`
                 aria-label={`Abrir carrinho, ${cartQuantity} ${cartQuantity === 1 ? 'item' : 'itens'}`}
                 aria-expanded={cartActive}
                 onClick={() => setCartActive(prev => !prev)}
-                className={`${cartActive ? 'fixed' : 'absolute'} top-5 right-5 z-[99] iconCart-trigger`}
+                className={`${cartActive ? 'fixed' : 'absolute'} top-8 right-5 z-[99] iconCart-trigger`}
             >
                 <svg
                     xmlns="http://www.w3.org/2000/svg"
