@@ -25,6 +25,37 @@
     color: #E5A16F;
 }
 
+.iconCart-trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.iconCart-count {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border: 1px solid #1B1110;
+    border-radius: 999px;
+    background: #e33434;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+}
+
 .cart h1 {
     font-size: 24px;
     font-weight: 700;
