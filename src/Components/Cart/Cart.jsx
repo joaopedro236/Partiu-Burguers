@@ -105,31 +105,44 @@ Aguardo confirmação!`
             <section className={`cart z-[98]   ${!cartActive ? 'hidden!' : ''}`}>
                 <h1>Meu carrinho</h1>
 
-                <div className="cart-items">
-                    {orderCart.map(order => (
-                        <div className="cart-item" key={order.id}>
-                            <img src={order.image_url} alt={order.name} onError={event => handleImageFallback(event, order.id)} />
+                {orderCart.length === 0 ? (
+                    <p className="cart-empty">Não tem nenhum pedido no carrinho</p>
+                ) : (
+                    <>
+                        <div className="cart-items">
+                            {orderCart.map(order => (
+                                <div className="cart-item" key={order.id}>
+                                    <img src={order.image_url} alt={order.name} onError={event => handleImageFallback(event, order.id)} />
 
-                            <div className="cart-info">
-                                <h2>{order.quantity} {order.name}</h2>
-                                <p>R$ {parsePrice(order.price).toFixed(2)}</p>
-                                {getSelectedSnackNames(order).length > 0 && (
-                                    <p>Lanche(s) do combo: {getSelectedSnackNames(order).join(', ')}</p>
-                                )}
-                            </div>
-                            <button onClick={() => {
-                                removeFromCart(order.id)
+                                    <div className="cart-info">
+                                        <h2>{order.quantity} {order.name}</h2>
+                                        <p>R$ {parsePrice(order.price).toFixed(2)}</p>
+                                        {getSelectedSnackNames(order).length > 0 && (
+                                            <p>Lanche(s) do combo: {getSelectedSnackNames(order).join(', ')}</p>
+                                        )}
+                                    </div>
+                                    <button onClick={() => {
+                                        removeFromCart(order.id)
 
-                                cartRequest({ setOrderCart })
-                            }}>X</button>
+                                        cartRequest({ setOrderCart })
+                                    }}>X</button>
+                                </div>
+                            ))}
                         </div>
-                    ))}
-                </div>
-                {orderCart.length > 0 && (
-                    <h2>Total: R$ {total.toFixed(2)}</h2>
+                        <h2>Total: R$ {total.toFixed(2)}</h2>
+                        <textarea
+                            name="Observation"
+                            className="observation"
+                            id="Observation"
+                            placeholder="Observações sobre o pedido..."
+                            value={observation}
+                            onChange={event => setObservation(event.target.value)}
+                        />
+                        <button onClick={sendWhatsApp} className="buyCart">
+                            Chamar no whatsapp
+                        </button>
+                    </>
                 )}
-                <textarea name="Observation" className="observation" id="Observation" placeholder="Observações sobre o pedido..." value={observation} onChange={(e) => setObservation(e.target.value)}></textarea>
-                <button onClick={sendWhatsApp} className={`buyCart ${orderCart.length === 0 ? 'hidden!' : ''}`}>Chamar no whatsapp</button>
             </section>
         </>
     )
