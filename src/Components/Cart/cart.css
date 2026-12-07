@@ -1,10 +1,11 @@
-
 .cart {
     position: fixed;
     right: 0;
     top: 0;
     width: 100%;
     max-width: 384px;
+    height: 100vh;
+    height: 100dvh;
     min-height: 100vh;
     padding: 24px;
     box-sizing: border-box;
@@ -67,6 +68,7 @@
     flex-shrink: 0;
     gap: 16px;
 }
+
 .observation {
     width: 100%;
     min-height: 110px;
@@ -80,7 +82,8 @@
     font-size: 14px;
     resize: vertical;
 }
-.cart > h2 {
+
+.cart>h2 {
     color: #E5A16F;
     font-size: 20px;
     font-weight: 700;
