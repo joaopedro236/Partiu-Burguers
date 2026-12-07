@@ -16,7 +16,8 @@
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    width: 100%;
 }
 .title {
     font-size: 33px;
@@ -25,27 +26,34 @@
 .quantityOrder {
     display: flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    gap: 4px;
     color: #f8fafc;
     font-size: 12px;
     white-space: nowrap;
 }
-.order-info .quantityOrder-add {
+.order-info .quantityOrder-adjust {
     min-width: 26px;
     width: 26px;
-    padding: 4px;
-    border: 1px solid #e65b24;
+    padding: 5px;
+    border: 1px solid #543126;
     border-radius: 7px;
-    background: #3a2119;
+    background: #211411;
     color: #fff7ed;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 1;
 }
-.order-info .quantityOrder-add:disabled {
-    background: #183c26;
-    border-color: #28623a;
-    color: #86efac;
+.order-info .quantityOrder-adjust:last-child {
+    border-color: #e65b24;
+    background: #3a2119;
+}
+.order-info .quantityOrder-adjust:disabled {
+    opacity: 0.45;
     cursor: default;
+}
+.order-info .order-button > button:first-child {
+    flex: 1;
+    min-width: 0;
 }
 .order-category {
     width: 100%;
@@ -296,6 +304,17 @@
         padding: 9px;
         font-size: 10px;
     }
+
+    .order-info .order-button > button:first-child {
+        width: auto;
+        padding: 9px;
+    }
+
+    .order-info .quantityOrder-adjust {
+        width: 26px;
+        min-width: 26px;
+        padding: 5px;
+    }
 }
 
 @media (max-width: 380px) {
@@ -312,5 +331,9 @@
 
     .order-info button {
         width: 100%;
+    }
+
+    .order-info .order-button > button:first-child {
+        width: auto;
     }
 }
