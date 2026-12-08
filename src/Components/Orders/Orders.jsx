@@ -44,6 +44,27 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
         getSelectedSnacks(order).length === getRequiredSnackCount(order) &&
         getSelectedSnacks(order).every(Boolean)
 
+    const adjustQuantity = (id, amount) => {
+        const cartItem = cartItems.find(item => item.id === id)
+
+        if (cartItem) {
+            const updatedCart = cartItems.map(item =>
+                item.id === id
+                    ? { ...item, quantity: Math.max(1, item.quantity + amount) }
+                    : item
+            )
+            saveCartItems(updatedCart)
+            setCartItems(updatedCart)
+            cartRequest({ setOrderCart })
+            return
+        }
+
+        setQuantityOrders(previous => ({
+            ...previous,
+            [id]: Math.max(1, (previous[id] ?? 1) + amount)
+        }))
+    }
+
     const addToCart = id => {
         const existingItem = cartItems.some(item => item.id === id)
         const cart = existingItem
@@ -124,26 +145,24 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
                                                         className="quantityOrder-adjust"
                                                         aria-label={`Remover uma unidade de ${order.name}`}
                                                         disabled={
-                                                            cartItems.some(item => item.id === order.id) ||
-                                                            (quantityOrders[order.id] ?? 1) <= 1
+                                                            (cartItems.find(item => item.id === order.id)?.quantity ??
+                                                                quantityOrders[order.id] ??
+                                                                1) <= 1
                                                         }
-                                                        onClick={() => setQuantityOrders(previous => ({
-                                                            ...previous,
-                                                            [order.id]: Math.max(1, (previous[order.id] ?? 1) - 1)
-                                                        }))}
+                                                        onClick={() => adjustQuantity(order.id, -1)}
                                                     >
                                                         −
                                                     </button>
-                                                    <span aria-live="polite">{quantityOrders[order.id] ?? 1}</span>
+                                                    <span aria-live="polite">
+                                                        {cartItems.find(item => item.id === order.id)?.quantity ??
+                                                            quantityOrders[order.id] ??
+                                                            1}
+                                                    </span>
                                                     <button
                                                         type="button"
                                                         className="quantityOrder-adjust"
                                                         aria-label={`Adicionar mais uma unidade de ${order.name}`}
-                                                        disabled={cartItems.some(item => item.id === order.id)}
-                                                        onClick={() => setQuantityOrders(previous => ({
-                                                            ...previous,
-                                                            [order.id]: (previous[order.id] ?? 1) + 1
-                                                        }))}
+                                                        onClick={() => adjustQuantity(order.id, 1)}
                                                     >
                                                         +
                                                     </button>
