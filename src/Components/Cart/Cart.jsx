@@ -54,7 +54,7 @@ export default function Cart({ orderCart, setCartItems, setOrderCart, cartReques
         if (!Array.isArray(order.snacks) || order.snacks.length === 0) return []
 
         return (selectedSnackIds ?? [])
-            .map(id => order.snacks.find(snack => Number(snack.id) === Number(id))?.name)
+            .map(id => order.snacks.find(snack => Number(snack.id) === Number(id))?.name?.trim())
             .filter(Boolean)
     }
     const getComboSnackGroups = order =>
@@ -74,11 +74,11 @@ export default function Cart({ orderCart, setCartItems, setOrderCart, cartReques
         const phone = '5511976391353'
 
         const products = orderCart.map(order => {
-            const product = `• ${order.quantity}x ${order.name} - R$ ${(parsePrice(order.price) * order.quantity).toFixed(2)}`
+            const product = `• ${order.quantity}x *${String(order.name).trim()}* - R$ ${(parsePrice(order.price) * order.quantity).toFixed(2)}`
             const comboGroups = getComboSnackGroups(order)
                 .filter(group => group.snacks.length > 0)
                 .map(group =>
-                    `  *Lanche combo ${group.number}*\n${group.snacks.map(snack => `  *${snack}*`).join('\n')}`)
+                    `  *Lanches combo ${group.number}:*\n${group.snacks.map(snack => `  *${snack}*`).join('\n')}`)
             return [product, ...comboGroups].join('\n')
         }).join('\n')
 
