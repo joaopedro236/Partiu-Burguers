@@ -77,7 +77,8 @@ export default function Cart({ orderCart, setCartItems, setOrderCart, cartReques
             const product = `• ${order.quantity}x ${order.name} - R$ ${(parsePrice(order.price) * order.quantity).toFixed(2)}`
             const comboGroups = getComboSnackGroups(order)
                 .filter(group => group.snacks.length > 0)
-                .map(group => `  Lanches do combo ${group.number}: ${group.snacks.join(', ')}`)
+                .map(group =>
+                    `  Lanches do combo ${group.number}:\n    ${group.snacks.join('\n    ')}`)
             return [product, ...comboGroups].join('\n')
         }).join('\n')
 
@@ -150,7 +151,12 @@ Aguardo confirmação!`
                                             .filter(group => group.snacks.length > 0)
                                             .map(group => (
                                                 <p key={group.number}>
-                                                    Lanches do combo {group.number}: {group.snacks.join(', ')}
+                                                    Lanches do combo {group.number}:{group.snacks.map(snack => (
+                                                        <span key={snack}>
+                                                            <br />
+                                                            {snack}
+                                                        </span>
+                                                    ))}
                                                 </p>
                                             ))}
                                     </div>
