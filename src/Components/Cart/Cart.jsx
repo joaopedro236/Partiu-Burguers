@@ -29,7 +29,13 @@ export default function Cart({ orderCart, setCartItems, setOrderCart, cartReques
     const removeFromCart = (id) => {
         const cart = getCartItems()
             .map(item => item.id === id
-                ? { ...item, quantity: item.quantity - 1 }
+                ? {
+                    ...item,
+                    quantity: item.quantity - 1,
+                    ...(item.comboSnackSelections
+                        ? { comboSnackSelections: item.comboSnackSelections.slice(0, -1) }
+                        : {})
+                }
                 : item)
             .filter(item => item.id !== id || item.quantity > 0)
         saveCartItems(cart)
@@ -44,22 +50,35 @@ export default function Cart({ orderCart, setCartItems, setOrderCart, cartReques
         acc + parsePrice(order.price) * order.quantity, 0)
     const cartQuantity = orderCart.reduce((quantity, order) =>
         quantity + Number(order.quantity || 0), 0)
-    const getSelectedSnackNames = order => {
+    const getSelectedSnackNames = (order, selectedSnackIds) => {
         if (!Array.isArray(order.snacks) || order.snacks.length === 0) return []
 
-        return (order.selectedSnackIds ?? [])
+        return (selectedSnackIds ?? [])
             .map(id => order.snacks.find(snack => Number(snack.id) === Number(id))?.name)
             .filter(Boolean)
     }
+    const getComboSnackGroups = order =>
+        (order.comboSnackSelections ?? []).map((selection, index) => {
+            const counts = new Map()
+            getSelectedSnackNames(order, selection).forEach(name => {
+                counts.set(name, (counts.get(name) ?? 0) + 1)
+            })
+
+            return {
+                number: index + 1,
+                snacks: Array.from(counts, ([name, quantity]) =>
+                    quantity > 1 ? `${quantity} ${name}` : name)
+            }
+        })
     const sendWhatsApp = () => {
         const phone = '5511976391353'
 
         const products = orderCart.map(order => {
             const product = `• ${order.quantity}x ${order.name} - R$ ${(parsePrice(order.price) * order.quantity).toFixed(2)}`
-            const snackNames = getSelectedSnackNames(order)
-            return snackNames.length > 0
-                ? `${product}\n  Lanche(s) do combo: ${snackNames.join(', ')}`
-                : product
+            const comboGroups = getComboSnackGroups(order)
+                .filter(group => group.snacks.length > 0)
+                .map(group => `  Lanches do combo ${group.number}: ${group.snacks.join(', ')}`)
+            return [product, ...comboGroups].join('\n')
         }).join('\n')
 
         const message = `Olá! Gostaria de fazer um pedido.
@@ -127,9 +146,13 @@ Aguardo confirmação!`
                                     <div className="cart-info">
                                         <h2>{order.quantity} {order.name}</h2>
                                         <p>R$ {parsePrice(order.price).toFixed(2)}</p>
-                                        {getSelectedSnackNames(order).length > 0 && (
-                                            <p>Lanche(s) do combo: {getSelectedSnackNames(order).join(', ')}</p>
-                                        )}
+                                        {getComboSnackGroups(order)
+                                            .filter(group => group.snacks.length > 0)
+                                            .map(group => (
+                                                <p key={group.number}>
+                                                    Lanches do combo {group.number}: {group.snacks.join(', ')}
+                                                </p>
+                                            ))}
                                     </div>
                                     <button onClick={() => {
                                         removeFromCart(order.id)

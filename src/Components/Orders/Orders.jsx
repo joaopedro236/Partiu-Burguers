@@ -54,7 +54,14 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
                 ? {
                     ...item,
                     quantity: item.quantity + 1,
-                    ...(selectedSnackIds !== undefined ? { selectedSnackIds } : {})
+                    ...(selectedSnackIds !== undefined
+                        ? {
+                            comboSnackSelections: [
+                                ...(item.comboSnackSelections ?? []),
+                                selectedSnackIds
+                            ]
+                        }
+                        : {})
                 }
                 : item)
             : [
@@ -62,7 +69,9 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
                 {
                     id,
                     quantity: 1,
-                    ...(selectedSnackIds !== undefined ? { selectedSnackIds } : {})
+                    ...(selectedSnackIds !== undefined
+                        ? { comboSnackSelections: [selectedSnackIds] }
+                        : {})
                 }
             ]
 

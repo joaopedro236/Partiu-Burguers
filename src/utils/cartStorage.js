@@ -16,25 +16,47 @@ export function getCartItems() {
             throw new TypeError('O carrinho salvo contém um produto ou quantidade inválida.')
         }
 
-        let selectedSnackIds
-        if (isCartItem && item.selectedSnackIds !== undefined) {
+        let comboSnackSelections
+        if (isCartItem && item.comboSnackSelections !== undefined) {
+            if (!Array.isArray(item.comboSnackSelections)) {
+                throw new TypeError('O carrinho salvo contém escolhas de lanche inválidas.')
+            }
+
+            comboSnackSelections = item.comboSnackSelections.map(selection => {
+                if (!Array.isArray(selection)) {
+                    throw new TypeError('O carrinho salvo contém uma escolha de lanche inválida.')
+                }
+
+                const selectedSnackIds = selection.map(Number)
+                if (selectedSnackIds.some(snackId => !Number.isInteger(snackId) || snackId < 1)) {
+                    throw new TypeError('O carrinho salvo contém uma escolha de lanche inválida.')
+                }
+                return selectedSnackIds
+            })
+        } else if (isCartItem && item.selectedSnackIds !== undefined) {
             if (!Array.isArray(item.selectedSnackIds)) {
                 throw new TypeError('O carrinho salvo contém uma escolha de lanche inválida.')
             }
 
-            selectedSnackIds = item.selectedSnackIds.map(Number)
+            const selectedSnackIds = item.selectedSnackIds.map(Number)
             if (selectedSnackIds.some(snackId => !Number.isInteger(snackId) || snackId < 1)) {
                 throw new TypeError('O carrinho salvo contém uma escolha de lanche inválida.')
             }
+            comboSnackSelections = Array.from({ length: quantity }, () => selectedSnackIds)
         }
 
         const existingItem = quantitiesById.get(id)
         quantitiesById.set(id, {
             quantity: (existingItem?.quantity ?? 0) + quantity,
-            ...(selectedSnackIds !== undefined
-                ? { selectedSnackIds }
-                : existingItem?.selectedSnackIds !== undefined
-                    ? { selectedSnackIds: existingItem.selectedSnackIds }
+            ...(comboSnackSelections !== undefined
+                ? {
+                    comboSnackSelections: [
+                        ...(existingItem?.comboSnackSelections ?? []),
+                        ...comboSnackSelections
+                    ]
+                }
+                : existingItem?.comboSnackSelections !== undefined
+                    ? { comboSnackSelections: existingItem.comboSnackSelections }
                     : {})
         })
     }
