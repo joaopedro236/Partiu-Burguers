@@ -79,6 +79,7 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
         setCartItems(updatedCart)
 
         cartRequest({ setOrderCart })
+        window.alert(`${order.name.trim()} adicionado ao carrinho!`)
     }
 
     const snackOrder = orders.find(order => order.id === snackOrderId)
