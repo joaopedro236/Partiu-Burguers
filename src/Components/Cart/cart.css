@@ -6,7 +6,6 @@
     max-width: 384px;
     height: 100vh;
     height: 100dvh;
-    min-height: 100vh;
     padding: 24px;
     box-sizing: border-box;
     background: #1B1110;
@@ -19,6 +18,12 @@
     overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
     border-left: 1px solid #402321;
+}
+
+@media (max-width: 600px) {
+    .cart {
+        padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    }
 }
 
 .iconCart {
