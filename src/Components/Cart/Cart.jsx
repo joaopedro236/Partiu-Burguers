@@ -78,14 +78,14 @@ export default function Cart({ orderCart, setCartItems, setOrderCart, cartReques
             const comboGroups = getComboSnackGroups(order)
                 .filter(group => group.snacks.length > 0)
                 .map(group =>
-                    `  Lanches do combo ${group.number}:\n    ${group.snacks.join('\n    ')}`)
+                    `  *Lanches do combo ${group.number}:\n    ${group.snacks.join('\n    ')}*`)
             return [product, ...comboGroups].join('\n')
         }).join('\n')
 
         const message = `Olá! Gostaria de fazer um pedido.
 
 *Meu pedido:*
-${products}
+*${products}*
 
 *Total: R$ ${total.toFixed(2)}*
 
