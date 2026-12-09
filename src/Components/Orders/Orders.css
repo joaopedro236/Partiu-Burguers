@@ -23,36 +23,9 @@
     font-size: 33px;
     color: #f8fafc;
 }
-.quantityOrder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    color: #f8fafc;
-    font-size: 12px;
-    white-space: nowrap;
-}
-.order-info .quantityOrder-adjust {
-    min-width: 26px;
-    width: 26px;
-    padding: 5px;
-    border: 1px solid #543126;
-    border-radius: 7px;
-    background: #211411;
-    color: #fff7ed;
-    font-size: 14px;
-    line-height: 1;
-}
-.order-info .quantityOrder-adjust:last-child {
-    border-color: #e65b24;
-    background: #3a2119;
-}
-.order-info .quantityOrder-adjust:disabled {
-    opacity: 0.45;
-    cursor: default;
-}
 .order-info .order-button > button:first-child {
     flex: 1;
+    width: 100%;
     min-width: 0;
 }
 .order-category {
@@ -306,14 +279,7 @@
     }
 
     .order-info .order-button > button:first-child {
-        width: auto;
         padding: 9px;
-    }
-
-    .order-info .quantityOrder-adjust {
-        width: 26px;
-        min-width: 26px;
-        padding: 5px;
     }
 }
 
@@ -333,7 +299,4 @@
         width: 100%;
     }
 
-    .order-info .order-button > button:first-child {
-        width: auto;
-    }
 }

@@ -27,7 +27,6 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
         'Porção',
         'Bebida'
     ]
-    const [quantityOrders, setQuantityOrders] = useState({})
     const [selectedSnacksByOrder, setSelectedSnacksByOrder] = useState({})
     const [snackOrderId, setSnackOrderId] = useState(null)
     const types = categoryOrder.filter(type =>
@@ -44,51 +43,28 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
         getSelectedSnacks(order).length === getRequiredSnackCount(order) &&
         getSelectedSnacks(order).every(Boolean)
 
-    const adjustQuantity = (id, amount) => {
-        const cartItem = cartItems.find(item => item.id === id)
-
-        if (cartItem) {
-            const updatedCart = cartItems.map(item =>
-                item.id === id
-                    ? { ...item, quantity: Math.max(1, item.quantity + amount) }
-                    : item
-            )
-            saveCartItems(updatedCart)
-            setCartItems(updatedCart)
-            cartRequest({ setOrderCart })
-            return
-        }
-
-        setQuantityOrders(previous => ({
-            ...previous,
-            [id]: Math.max(1, (previous[id] ?? 1) + amount)
-        }))
-    }
-
     const addToCart = id => {
-        const existingItem = cartItems.some(item => item.id === id)
-        const cart = existingItem
-            ? cartItems.filter(item => item.id !== id)
-            : null
-
-        if (existingItem) {
-            saveCartItems(cart)
-            setCartItems(cart)
-            cartRequest({ setOrderCart })
-            return
-        }
-
-        const quantityOrder = quantityOrders[id] ?? 1
-
         const order = orders.find(item => item.id === id)
-        const cartItem = {
-            id,
-            quantity: quantityOrder,
-            ...(Array.isArray(order?.snacks) && order.snacks.length > 0
-                ? { selectedSnackIds: getSelectedSnacks(order).map(Number) }
-                : {})
-        }
-        const updatedCart = [...cartItems, cartItem]
+        const selectedSnackIds = Array.isArray(order?.snacks) && order.snacks.length > 0
+            ? getSelectedSnacks(order).map(Number)
+            : undefined
+        const existingItem = cartItems.find(item => item.id === id)
+        const updatedCart = existingItem
+            ? cartItems.map(item => item.id === id
+                ? {
+                    ...item,
+                    quantity: item.quantity + 1,
+                    ...(selectedSnackIds !== undefined ? { selectedSnackIds } : {})
+                }
+                : item)
+            : [
+                ...cartItems,
+                {
+                    id,
+                    quantity: 1,
+                    ...(selectedSnackIds !== undefined ? { selectedSnackIds } : {})
+                }
+            ]
 
         saveCartItems(updatedCart)
         setCartItems(updatedCart)
@@ -122,10 +98,6 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
                                             <div className="order-button">
                                                 <button
                                                     onClick={() => {
-                                                        if (cartItems.some(item => item.id === order.id)) {
-                                                            addToCart(order.id)
-                                                            return
-                                                        }
                                                         if (Array.isArray(order.snacks) && order.snacks.length > 0) {
                                                             setSnackOrderId(order.id)
                                                             return
@@ -133,40 +105,10 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
                                                         addToCart(order.id)
                                                     }}
                                                 >
-                                                    {cartItems.some(item => item.id === order.id)
-                                                        ? 'Remover do carrinho'
-                                                        : Array.isArray(order.snacks) && order.snacks.length > 0
-                                                            ? 'Escolher lanche'
-                                                            : 'Adicionar ao carrinho'}
+                                                    {Array.isArray(order.snacks) && order.snacks.length > 0
+                                                        ? 'Escolher lanche'
+                                                        : 'Adicionar ao carrinho'}
                                                 </button>
-                                                <div className="quantityOrder">
-                                                    <button
-                                                        type="button"
-                                                        className="quantityOrder-adjust"
-                                                        aria-label={`Remover uma unidade de ${order.name}`}
-                                                        disabled={
-                                                            (cartItems.find(item => item.id === order.id)?.quantity ??
-                                                                quantityOrders[order.id] ??
-                                                                1) <= 1
-                                                        }
-                                                        onClick={() => adjustQuantity(order.id, -1)}
-                                                    >
-                                                        −
-                                                    </button>
-                                                    <span aria-live="polite">
-                                                        {cartItems.find(item => item.id === order.id)?.quantity ??
-                                                            quantityOrders[order.id] ??
-                                                            1}
-                                                    </span>
-                                                    <button
-                                                        type="button"
-                                                        className="quantityOrder-adjust"
-                                                        aria-label={`Adicionar mais uma unidade de ${order.name}`}
-                                                        onClick={() => adjustQuantity(order.id, 1)}
-                                                    >
-                                                        +
-                                                    </button>
-                                                </div>
                                             </div>
                                         </div>
                                     </div>
