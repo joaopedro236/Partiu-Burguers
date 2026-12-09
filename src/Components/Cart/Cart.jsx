@@ -27,10 +27,18 @@ export default function Cart({ orderCart, setCartItems, setOrderCart, cartReques
     const [cartActive, setCartActive] = useState(false)
     const [observation, setObservation] = useState('')
     const removeFromCart = (id) => {
-        const cart = getCartItems().filter(item => item.id !== id)
+        const cart = getCartItems()
+            .map(item => item.id === id
+                ? { ...item, quantity: item.quantity - 1 }
+                : item)
+            .filter(item => item.id !== id || item.quantity > 0)
         saveCartItems(cart)
         setCartItems(cart)
-        setOrderCart(prev => prev.filter(order => order.id !== id))
+        setOrderCart(prev => prev
+            .map(order => order.id === id
+                ? { ...order, quantity: order.quantity - 1 }
+                : order)
+            .filter(order => order.id !== id || order.quantity > 0))
     }
     const total = orderCart.reduce((acc, order) =>
         acc + parsePrice(order.price) * order.quantity, 0)
