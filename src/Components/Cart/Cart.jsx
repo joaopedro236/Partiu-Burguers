@@ -74,7 +74,7 @@ export default function Cart({ orderCart, setCartItems, setOrderCart, cartReques
         const phone = '5511976391353'
 
         const products = orderCart.map(order => {
-            const product = `• ${order.quantity}x *${String(order.name).trim()}* - R$ ${(parsePrice(order.price) * order.quantity).toFixed(2)}`
+            const product = `• ${order.quantity}x *${String(order.name).trim()}*`
             const comboGroups = getComboSnackGroups(order)
                 .filter(group => group.snacks.length > 0)
                 .map(group => [
@@ -89,7 +89,6 @@ export default function Cart({ orderCart, setCartItems, setOrderCart, cartReques
 *Meu pedido:*
 ${products}
 
-*Total: R$ ${total.toFixed(2)}*
 
 *Observações:*
 ${observation || 'Nenhuma observação'}
