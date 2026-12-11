@@ -3,7 +3,7 @@ import './Alert.css'
 
 export default function Alert({ message, onDismiss }) {
     useEffect(() => {
-        const timeoutId = window.setTimeout(onDismiss, 2000)
+        const timeoutId = window.setTimeout(onDismiss, 1500)
         return () => window.clearTimeout(timeoutId)
     }, [onDismiss])
 
