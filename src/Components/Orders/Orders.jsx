@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import './Orders.css'
 import { handleImageFallback } from '../../utils/imageFallback.js'
 import { saveCartItems } from '../../utils/cartStorage.js'
+import Alert from '../Alert/Alert.jsx'
 
 function compareByDisplayOrder(first, second) {
     const firstOrder = Number(first.display_order)
@@ -29,6 +30,8 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
     ]
     const [selectedSnacksByOrder, setSelectedSnacksByOrder] = useState({})
     const [snackOrderId, setSnackOrderId] = useState(null)
+    const [alert, setAlert] = useState(null)
+    const alertId = useRef(0)
     const types = categoryOrder.filter(type =>
         orders.some(order => order.type === type)
     )
@@ -79,13 +82,23 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
         setCartItems(updatedCart)
 
         cartRequest({ setOrderCart })
-        window.alert(`${order.name.trim()} adicionado ao carrinho!`)
+        setAlert({
+            id: ++alertId.current,
+            message: `${order.name.trim()} adicionado ao carrinho!`
+        })
     }
 
     const snackOrder = orders.find(order => order.id === snackOrderId)
 
     return (
         <>
+            {alert && (
+                <Alert
+                    key={alert.id}
+                    message={alert.message}
+                    onDismiss={() => setAlert(null)}
+                />
+            )}
             <section className="orders">
                 <h1 className="title">Cardapio</h1>
 

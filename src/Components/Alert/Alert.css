@@ -1,0 +1,23 @@
+.app-alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 120;
+    max-width: calc(100vw - 40px);
+    padding: 14px 18px;
+    border: 1px solid #ffad42;
+    border-radius: 10px;
+    background: #211411;
+    box-shadow: 0 8px 24px #0008;
+    color: #fff7ed;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+@media (max-width: 650px) {
+    .app-alert {
+        top: 12px;
+        right: 12px;
+        max-width: calc(100vw - 24px);
+    }
+}
