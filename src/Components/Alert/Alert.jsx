@@ -5,7 +5,7 @@ export default function Alert({ message, onDismiss }) {
     const [isLeaving, setIsLeaving] = useState(false)
 
     useEffect(() => {
-        const leaveTimeoutId = window.setTimeout(() => setIsLeaving(true), 720)
+        const leaveTimeoutId = window.setTimeout(() => setIsLeaving(true), 700)
         const dismissTimeoutId = window.setTimeout(onDismiss, 1000)
         return () => {
             window.clearTimeout(leaveTimeoutId)

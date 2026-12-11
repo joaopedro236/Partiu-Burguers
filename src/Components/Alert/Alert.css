@@ -1,7 +1,7 @@
 .app-alert {
     position: fixed;
     top: 24px;
-    right: 24px;
+    left: 24px;
     z-index: 120;
     display: flex;
     align-items: center;
@@ -15,13 +15,15 @@
     box-shadow: 0 12px 32px #0008;
     color: #fff7ed;
     font-size: 14px;
-    animation: alert-enter 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    transition: opacity 220ms ease, transform 220ms ease;
+    animation: alert-enter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition:
+        opacity 300ms cubic-bezier(0.4, 0, 1, 1),
+        transform 300ms cubic-bezier(0.4, 0, 1, 1);
 }
 
 .app-alert--leaving {
     opacity: 0;
-    transform: translateY(-8px);
+    transform: translate3d(-8px, 0, 0);
 }
 
 .app-alert__icon {
@@ -46,7 +48,7 @@
 @keyframes alert-enter {
     from {
         opacity: 0;
-        transform: translate3d(12px, -6px, 0);
+        transform: translate3d(-12px, 0, 0);
     }
 
     to {
@@ -65,7 +67,7 @@
 @media (max-width: 650px) {
     .app-alert {
         top: 16px;
-        right: 16px;
+        left: 16px;
         max-width: calc(100vw - 32px);
     }
 }
