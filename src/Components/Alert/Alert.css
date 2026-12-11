@@ -1,57 +1,71 @@
 .app-alert {
     position: fixed;
-    top: 20px;
-    right: 20px;
+    top: 24px;
+    right: 24px;
     z-index: 120;
     display: flex;
     align-items: center;
-    max-width: calc(100vw - 40px);
-    padding: 14px 18px 14px 16px;
-    overflow-wrap: anywhere;
-    border: 1px solid #70402a;
-    border-left: 4px solid #ffad42;
+    gap: 12px;
+    width: max-content;
+    max-width: calc(100vw - 48px);
+    padding: 12px 18px 12px 12px;
+    border: 1px solid #543126;
     border-radius: 12px;
-    background: linear-gradient(135deg, #302019, #1d1210 78%);
-    box-shadow: 0 12px 32px #0009, 0 0 22px #e65b241c;
-    backdrop-filter: blur(12px);
+    background: #211411;
+    box-shadow: 0 12px 32px #0008;
     color: #fff7ed;
     font-size: 14px;
-    font-weight: 700;
-    line-height: 1.45;
-    animation:
-        alert-enter 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both,
-        alert-exit 220ms ease-in 1.28s both;
+    animation: alert-enter 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.app-alert--leaving {
+    opacity: 0;
+    transform: translateY(-8px);
+}
+
+.app-alert__icon {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    place-items: center;
+    border-radius: 50%;
+    background: #e65b24;
+    color: #fff7ed;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.app-alert__message {
+    overflow-wrap: anywhere;
+    font-weight: 600;
+    line-height: 1.4;
 }
 
 @keyframes alert-enter {
     from {
         opacity: 0;
-        transform: translate3d(18px, -8px, 0) scale(0.96);
+        transform: translate3d(12px, -6px, 0);
     }
 
     to {
         opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-}
-
-@keyframes alert-exit {
-    to {
-        opacity: 0;
-        transform: translate3d(10px, -6px, 0) scale(0.98);
+        transform: translate3d(0, 0, 0);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .app-alert {
         animation: none;
+        transition: none;
     }
 }
 
 @media (max-width: 650px) {
     .app-alert {
-        top: 12px;
-        right: 12px;
-        max-width: calc(100vw - 24px);
+        top: 16px;
+        right: 16px;
+        max-width: calc(100vw - 32px);
     }
 }

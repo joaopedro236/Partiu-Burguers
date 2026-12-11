@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import './Orders.css'
 import { saveCartItems } from '../../utils/cartStorage.js'
 import Alert from '../Alert/Alert.jsx'
@@ -32,6 +32,7 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
     const [snackOrderId, setSnackOrderId] = useState(null)
     const [alert, setAlert] = useState(null)
     const alertId = useRef(0)
+    const dismissAlert = useCallback(() => setAlert(null), [])
     const types = categoryOrder.filter(type =>
         orders.some(order => order.type === type)
     )
@@ -96,7 +97,7 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
                 <Alert
                     key={alert.id}
                     message={alert.message}
-                    onDismiss={() => setAlert(null)}
+                    onDismiss={dismissAlert}
                 />
             )}
             <section className="orders">
