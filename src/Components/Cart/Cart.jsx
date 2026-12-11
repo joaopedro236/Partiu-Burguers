@@ -1,7 +1,7 @@
 import './cart.css'
 import { useState } from 'react'
-import { handleImageFallback } from '../../utils/imageFallback.js'
 import { getCartItems, saveCartItems } from '../../utils/cartStorage.js'
+import ProductImage from '../ProductImage/ProductImage.jsx'
 
 function parsePrice(price) {
     if (typeof price === 'number') {
@@ -144,7 +144,7 @@ Aguardo confirmação!`
                         <div className="cart-items">
                             {orderCart.map(order => (
                                 <div className="cart-item" key={order.id}>
-                                    <img src={order.image_url} alt={order.name} onError={event => handleImageFallback(event, order.id)} />
+                                    <ProductImage productId={order.id} src={order.image_url} alt={order.name} />
 
                                     <div className="cart-info">
                                         <h2>{order.quantity} {order.name}</h2>

@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
 import './Orders.css'
-import { handleImageFallback } from '../../utils/imageFallback.js'
 import { saveCartItems } from '../../utils/cartStorage.js'
 import Alert from '../Alert/Alert.jsx'
+import ProductImage from '../ProductImage/ProductImage.jsx'
 
 function compareByDisplayOrder(first, second) {
     const firstOrder = Number(first.display_order)
@@ -112,7 +112,7 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
                                 .sort(compareByDisplayOrder)
                                 .map(order => (
                                     <div className="order" key={order.id}>
-                                        <img src={order.image_url} alt={order.name} onError={event => handleImageFallback(event, order.id)} />
+                                        <ProductImage productId={order.id} src={order.image_url} alt={order.name} />
 
                                         <div className="order-info">
                                             <h1>{order.name}</h1>

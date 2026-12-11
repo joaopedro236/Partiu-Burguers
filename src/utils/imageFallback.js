@@ -20,20 +20,7 @@ async function getImageManifest() {
     return manifestPromise
 }
 
-export async function handleImageFallback(event, productId) {
-    const image = event.currentTarget
-
-    if (image.dataset.localFallbackAttempted === 'true') return
-
-    image.dataset.localFallbackAttempted = 'true'
-
+export async function getLocalImagePath(productId) {
     const manifest = await getImageManifest()
-    const localPath = manifest[String(productId)]
-
-    if (localPath) {
-        image.src = localPath
-    } else {
-        console.warn(`Imagem local não encontrada para o produto ${productId}`)
-        image.src = '/fotos/sem-imagem.png'
-    }
+    return manifest[String(productId)] ?? null
 }
