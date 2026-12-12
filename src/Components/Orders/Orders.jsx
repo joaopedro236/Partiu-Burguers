@@ -41,19 +41,30 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
         const type = String(snack?.type ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
         return type.includes('bebida') ? 'bebida' : 'lanche'
     }
+    const getSnackTypes = order => [...new Set(order.snacks.map(getSnackType))]
     const getSelectionType = (order, index) => {
         const selectedId = getSelectedSnacks(order)[index]
         if (selectedId) {
             const selectedSnack = order.snacks.find(snack => Number(snack.id) === Number(selectedId))
             return selectedSnack ? getSnackType(selectedSnack) : null
         }
-        const types = [...new Set(order.snacks.map(getSnackType))]
+        const types = getSnackTypes(order)
         return types.length === 1 ? types[0] : null
     }
     const getComboChoiceTitle = order => {
-        const types = [...new Set(order.snacks.map(getSnackType))]
+        const types = getSnackTypes(order)
         if (types.length === 1) return types[0] === 'bebida' ? 'Escolha as bebidas do combo' : 'Escolha os lanches do combo'
         return 'Escolha os lanches/bebidas do combo'
+    }
+    const getOrderButtonLabel = order => {
+        if (!Array.isArray(order.snacks) || order.snacks.length === 0) {
+            return 'Adicionar ao carrinho'
+        }
+
+        const types = getSnackTypes(order)
+        if (types.length === 1 && types[0] === 'bebida') return 'Escolher bebida'
+        if (types.length === 1 && types[0] === 'lanche') return 'Escolher lanche'
+        return 'Escolher lanche/bebida'
     }
     const getRequiredSnackCount = order => {
         const quantity = Number(order.quantity_of_snacks)
@@ -147,9 +158,7 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
                                                         addToCart(order.id)
                                                     }}
                                                 >
-                                                    {Array.isArray(order.snacks) && order.snacks.length > 0
-                                                        ? 'Escolher lanche'
-                                                        : 'Adicionar ao carrinho'}
+                                                    {getOrderButtonLabel(order)}
                                                 </button>
                                             </div>
                                         </div>
