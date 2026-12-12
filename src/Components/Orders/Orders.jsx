@@ -22,8 +22,8 @@ function compareByDisplayOrder(first, second) {
 export default function Orders({ orders, cartItems, setCartItems, setOrderCart, cartRequest }) {
     const categoryOrder = [
         'Tradicional',
-        'Artesanal',
         'Combo Tradicional',
+        'Artesanal',
         'Combo Artesanal',
         'Porção',
         'Bebida'
@@ -154,7 +154,7 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
                         aria-modal="true"
                         aria-labelledby="combo-snack-title"
                     >
-                        <h2 id="combo-snack-title">Escolha os lanches do combo</h2>
+                        <h2 id="combo-snack-title">Escolha os lanches/Bebidas do combo</h2>
                         <p>{snackOrder.name}</p>
                         {Array.from(
                             { length: getRequiredSnackCount(snackOrder) },
@@ -174,7 +174,7 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
                                             }))
                                         }}
                                     >
-                                        <option value="">Selecione um lanche</option>
+                                        <option value="">Selecione um lanche/Bebida</option>
                                         {snackOrder.snacks.map(snack => (
                                             <option key={snack.id} value={snack.id}>
                                                 {snack.name}
