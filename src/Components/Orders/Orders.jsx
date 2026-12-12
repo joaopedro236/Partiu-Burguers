@@ -37,6 +37,24 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
         orders.some(order => order.type === type)
     )
     const getSelectedSnacks = order => selectedSnacksByOrder[order.id] ?? []
+    const getSnackType = snack => {
+        const type = String(snack?.type ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLower()
+        return type.includes('bebida') ? 'bebida' : 'lanche'
+    }
+    const getSelectionType = (order, index) => {
+        const selectedId = getSelectedSnacks(order)[index]
+        if (selectedId) {
+            const selectedSnack = order.snacks.find(snack => Number(snack.id) === Number(selectedId))
+            return selectedSnack ? getSnackType(selectedSnack) : null
+        }
+        const types = [...new Set(order.snacks.map(getSnackType))]
+        return types.length === 1 ? types[0] : null
+    }
+    const getComboChoiceTitle = order => {
+        const types = [...new Set(order.snacks.map(getSnackType))]
+        if (types.length === 1) return types[0] === 'bebida' ? 'Escolha as bebidas do combo' : 'Escolha os lanches do combo'
+        return 'Escolha os lanches/bebidas do combo'
+    }
     const getRequiredSnackCount = order => {
         const quantity = Number(order.quantity_of_snacks)
         return Number.isInteger(quantity) && quantity > 0 ? quantity : 1
@@ -154,15 +172,19 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
                         aria-modal="true"
                         aria-labelledby="combo-snack-title"
                     >
-                        <h2 id="combo-snack-title">Escolha os lanches/Bebidas do combo</h2>
+                        <h2 id="combo-snack-title">{getComboChoiceTitle(snackOrder)}</h2>
                         <p>{snackOrder.name}</p>
                         {Array.from(
                             { length: getRequiredSnackCount(snackOrder) },
                             (_, index) => (
                                 <label key={index}>
-                                    {getRequiredSnackCount(snackOrder) > 1
-                                        ? `Lanche ${index + 1}`
-                                        : 'Lanche'}
+                                    {(() => {
+                                        const selectionType = getSelectionType(snackOrder, index)
+                                        const singular = selectionType === 'bebida' ? 'Bebida' : 'Lanche'
+                                        return getRequiredSnackCount(snackOrder) > 1
+                                            ? `${singular} ${index + 1}`
+                                            : singular
+                                    })()}
                                     <select
                                         value={getSelectedSnacks(snackOrder)[index] ?? ''}
                                         onChange={event => {
@@ -174,7 +196,14 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
                                             }))
                                         }}
                                     >
-                                        <option value="">Selecione um lanche/Bebida</option>
+                                        <option value="">
+                                            {(() => {
+                                                const selectionType = getSelectionType(snackOrder, index)
+                                                if (selectionType === 'bebida') return 'Selecione uma bebida'
+                                                if (selectionType === 'lanche') return 'Selecione um lanche'
+                                                return 'Selecione um lanche/bebida'
+                                            })()}
+                                        </option>
                                         {snackOrder.snacks.map(snack => (
                                             <option key={snack.id} value={snack.id}>
                                                 {snack.name}

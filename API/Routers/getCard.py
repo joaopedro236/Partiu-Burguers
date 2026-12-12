@@ -28,7 +28,8 @@ def get_cart(data: CartRequest):
                                 'id', snack.id,
                                 'name', snack.name,
                                 'description', snack.description,
-                                'image_url', snack.image_url
+                                'image_url', snack.image_url,
+                                'type', snack.type
                             )
                             ORDER BY snack_order.position
                         )

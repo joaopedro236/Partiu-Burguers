@@ -57,6 +57,18 @@ export default function Cart({ orderCart, setCartItems, setOrderCart, cartReques
             .map(id => order.snacks.find(snack => Number(snack.id) === Number(id))?.name?.trim())
             .filter(Boolean)
     }
+    const getSnackType = snack => {
+        const type = String(snack?.type ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLower()
+        return type.includes('bebida') ? 'bebida' : 'lanche'
+    }
+    const getComboGroupLabel = (order, selection) => {
+        const selectedSnacks = (selection ?? [])
+            .map(id => order.snacks?.find(snack => Number(snack.id) === Number(id)))
+            .filter(Boolean)
+        const types = [...new Set(selectedSnacks.map(getSnackType))]
+        if (types.length === 1) return types[0] === 'bebida' ? 'Bebidas do combo' : 'Lanches do combo'
+        return 'Lanches/bebidas do combo'
+    }
     const getComboSnackGroups = order =>
         (order.comboSnackSelections ?? []).map((selection, index) => {
             const counts = new Map()
@@ -78,7 +90,7 @@ export default function Cart({ orderCart, setCartItems, setOrderCart, cartReques
             const comboGroups = getComboSnackGroups(order)
                 .filter(group => group.snacks.length > 0)
                 .map(group => [
-                    `  *Lanches combo ${group.number}:*`,
+                    `  *${getComboGroupLabel(order, (order.comboSnackSelections ?? [])[group.number - 1])} ${group.number}:*`,
                     ...group.snacks.map(snack => `  *${snack}*`)
                 ].join('\n'))
             return [product, ...comboGroups].join('\n\n')
@@ -152,7 +164,7 @@ Aguardo confirmação!`
                                             .filter(group => group.snacks.length > 0)
                                             .map(group => (
                                                 <p key={group.number}>
-                                                    Lanches do combo {group.number}:{group.snacks.map(snack => (
+                                                    {getComboGroupLabel(order, (order.comboSnackSelections ?? [])[group.number - 1])} {group.number}:{group.snacks.map(snack => (
                                                         <span key={snack}>
                                                             <br />
                                                             {snack}
