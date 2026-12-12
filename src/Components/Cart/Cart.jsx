@@ -58,7 +58,7 @@ export default function Cart({ orderCart, setCartItems, setOrderCart, cartReques
             .filter(Boolean)
     }
     const getSnackType = snack => {
-        const type = String(snack?.type ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLower()
+        const type = String(snack?.type ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
         return type.includes('bebida') ? 'bebida' : 'lanche'
     }
     const getComboGroupLabel = (order, selection) => {

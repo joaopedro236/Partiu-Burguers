@@ -38,7 +38,7 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
     )
     const getSelectedSnacks = order => selectedSnacksByOrder[order.id] ?? []
     const getSnackType = snack => {
-        const type = String(snack?.type ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLower()
+        const type = String(snack?.type ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
         return type.includes('bebida') ? 'bebida' : 'lanche'
     }
     const getSelectionType = (order, index) => {
