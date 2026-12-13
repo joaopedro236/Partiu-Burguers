@@ -7,10 +7,12 @@
 
 .orders {
     width: 100%;
+    box-sizing: border-box;
+    padding: 0 0 20px;
     display: flex;
     flex-direction: column;
     gap: 40px;
-    margin-top: 20px;
+    margin-top: 0;
 }
 .order-button {
     display: flex;
@@ -20,8 +22,69 @@
     width: 100%;
 }
 .title {
-    font-size: 33px;
+    font-size: 24px;
     color: #f8fafc;
+}
+
+.menu-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 49;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 76px;
+    margin: 0;
+    padding: 12px clamp(20px, 5vw, 56px);
+    box-sizing: border-box;
+    background: rgb(60, 19, 0);
+    border-bottom: 1px solid rgba(230, 130, 86, 0.2);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(14px);
+}
+
+.menu-navbar .iconCart-trigger {
+    position: relative;
+    width: 22px !important;
+    height:22px !important;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    transition: color 160ms ease, transform 160ms ease;
+}
+
+.menu-navbar .iconCart-trigger:hover {
+    transform: translateY(-1px);
+}
+
+.menu-navbar .iconCart-trigger:focus-visible {
+    outline: 2px solid #ffad42;
+    outline-offset: 3px;
+}
+
+.menu-navbar .iconCart {
+    color: #ffd2a1;
+}
+
+@media (max-width: 650px) {
+    .menu-navbar {
+        min-height: 68px;
+        padding: 10px 20px;
+    }
+
+    .orders {
+        padding-bottom: 16px;
+    }
+
+    .order-category {
+        padding: 0 16px;
+    }
+
+    .title {
+        font-size: 22px;
+    }
 }
 .order-info .order-button > button:first-child {
     flex: 1;
@@ -34,6 +97,7 @@
     flex-direction: column;
     gap: 18px;
     min-width: 0;
+    padding: 0 20px;
 }
 
 .order-category > h1 {
@@ -224,7 +288,7 @@
     }
 
     .title {
-        font-size: 27px;
+        font-size: 22px;
     }
 
     .orders {

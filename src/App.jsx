@@ -12,6 +12,7 @@ function App() {
   const [orders, setOrders] = useState([])
   const [orderCart, setOrderCart] = useState([])
   const [cartItems, setCartItems] = useState(getCartItems)
+  const [cartActive, setCartActive] = useState(false)
 
   useEffect(() => {
     getOrder(setOrders)
@@ -26,12 +27,16 @@ function App() {
         setCartItems={setCartItems}
         setOrderCart={setOrderCart}
         cartRequest={cartRequest}
+        cartActive={cartActive}
+        setCartActive={setCartActive}
       />
       <Cart
         orderCart={orderCart}
         setCartItems={setCartItems}
         setOrderCart={setOrderCart}
         cartRequest={cartRequest}
+        cartActive={cartActive}
+        setCartActive={setCartActive}
       />
     </>
   )

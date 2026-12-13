@@ -19,7 +19,15 @@ function compareByDisplayOrder(first, second) {
     return Number(first.id) - Number(second.id)
 }
 
-export default function Orders({ orders, cartItems, setCartItems, setOrderCart, cartRequest }) {
+export default function Orders({
+    orders,
+    cartItems,
+    setCartItems,
+    setOrderCart,
+    cartRequest,
+    cartActive,
+    setCartActive
+}) {
     const categoryOrder = [
         'Tradicional',
         'Combo Tradicional',
@@ -33,6 +41,8 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
     const [alert, setAlert] = useState(null)
     const alertId = useRef(0)
     const dismissAlert = useCallback(() => setAlert(null), [])
+    const cartQuantity = cartItems.reduce((quantity, item) =>
+        quantity + Number(item.quantity || 0), 0)
     const types = categoryOrder.filter(type =>
         orders.some(order => order.type === type)
     )
@@ -130,8 +140,38 @@ export default function Orders({ orders, cartItems, setCartItems, setOrderCart, 
                 />
             )}
             <section className="orders">
-                <h1 className="title">Cardapio</h1>
-
+                <header className="menu-navbar">
+                    <h1 className="title">Cardápio</h1>
+                    <button
+                        type="button"
+                        aria-label={`Abrir carrinho, ${cartQuantity} ${cartQuantity === 1 ? 'item' : 'itens'}`}
+                        aria-expanded={cartActive}
+                        onClick={() => setCartActive(previous => !previous)}
+                        className="iconCart-trigger z-999"
+                    >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="iconCart"
+                        >
+                            <circle cx="9" cy="21" r="1" />
+                            <circle cx="20" cy="21" r="1" />
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                        </svg>
+                        {cartQuantity > 0 && (
+                            <span className="iconCart-count" aria-hidden="true">
+                                {cartQuantity > 99 ? '99+' : cartQuantity}
+                            </span>
+                        )}
+                    </button>
+                </header>
                 {types.map(type => (
                     <div key={type} className="order-category">
                         <h1>{type}</h1>
