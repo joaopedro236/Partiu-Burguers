@@ -38,7 +38,7 @@
     margin: 0;
     padding: 12px clamp(20px, 5vw, 56px);
     box-sizing: border-box;
-    background: rgb(60, 19, 0);
+    background: rgb(38, 8, 0);
     border-bottom: 1px solid rgba(230, 130, 86, 0.2);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
     backdrop-filter: blur(14px);
