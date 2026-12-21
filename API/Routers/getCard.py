@@ -1,19 +1,26 @@
+
 from fastapi import APIRouter
 from ..Databases.Conn.release_database import release_database
-from ..Databases.Conn.Orders import connect_database_Order, pool_Order
+from ..Databases.Conn.Orders import connect_database_Order, get_pool_Order
 from ..Schemas.cartRequest import CartRequest
+
 router = APIRouter()
+
+
 @router.post('/getCart')
 def get_cart(data: CartRequest):
     conn = None
     cursor = None
+
     try:
         conn, cursor = connect_database_Order()
         ids = data.ids
 
         if not ids:
             return {'Status': True, 'orders': []}
+
         placeholders = ', '.join('%s' for _ in ids)
+
         query = """
             SELECT
                 o.id,
@@ -40,14 +47,18 @@ def get_cart(data: CartRequest):
                             )
                         ) WITH ORDINALITY AS snack_order(snack_id, position)
                         INNER JOIN Orders snack
-                            ON snack.id = NULLIF(TRIM(snack_order.snack_id), '')::INTEGER
+                            ON snack.id = NULLIF(
+                                TRIM(snack_order.snack_id), ''
+                            )::INTEGER
                     ),
                     '[]'::json
                 ) AS snacks
             FROM Orders o
             WHERE o.id IN (""" + placeholders + ")"
+
         cursor.execute(query, tuple(ids))
         result = cursor.fetchall()
+
         return {
             'Status': True,
             'orders': [
@@ -62,7 +73,10 @@ def get_cart(data: CartRequest):
                 for row in result
             ]
         }
+
     except Exception as e:
         return {'Status': False, 'Error': str(e)}
+
     finally:
-        release_database(conn, cursor, pool_Order)
+        if conn is not None:
+            release_database(conn, cursor, get_pool_Order())

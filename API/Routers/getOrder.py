@@ -1,7 +1,6 @@
 from fastapi import APIRouter
 from ..Databases.Conn.release_database import release_database
-from ..Databases.Conn.Orders import connect_database_Order, pool_Order
-
+from ..Databases.Conn.Orders import connect_database_Order, get_pool_Order
 router = APIRouter()
 
 
@@ -87,4 +86,5 @@ def get_trips():
     except Exception as e:
         return {'Status': False, 'Error': str(e)}
     finally:
-        release_database(conn, cursor, pool_Order)
+        if conn is not None:
+            release_database(conn, cursor, get_pool_Order())
