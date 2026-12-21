@@ -4,23 +4,25 @@ import time
 from collections import defaultdict
 import os
 from dotenv import load_dotenv
-from API.Routers.getOrder import router as getOrder
-from API.Routers.getCard import router as getCard
-from API.Routers.root import router as root
-from API.Databases.Database.Orders import createDatabaseOrders 
-app = FastAPI()
-
 from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv()
 
+from API.Routers.getOrder import router as getOrder
+from API.Routers.getCard import router as getCard
+from API.Routers.root import router as root
+from API.Databases.Database.Orders import createDatabaseOrders
+
+app = FastAPI()
 
 requests_by_ip = defaultdict(list)
 
-
 @app.middleware("http")
 async def rate_limit_middleware(request: Request, call_next):
-    ip = request.client.host
+    if request.method == "OPTIONS":
+        return await call_next(request)
+
+    ip = request.client.host if request.client else "unknown"
     now = time.time()
 
     requests_by_ip[ip] = [t for t in requests_by_ip[ip] if now - t < 1]
@@ -52,6 +54,7 @@ app.add_middleware(
 app.include_router(getOrder)
 app.include_router(getCard)
 app.include_router(root)
+
 @app.on_event("startup")
 def startup():
     createDatabaseOrders()
