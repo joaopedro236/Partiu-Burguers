@@ -15,7 +15,7 @@
     ],
     "routes": [
         {
-            "src": "^/(getTrips|getOrder|getCard)(/.*)?$",
+            "src": "^/(getTrips|getOrder|getCard|getCart)(/.*)?$",
             "dest": "/API/main.py"
         },
         {
